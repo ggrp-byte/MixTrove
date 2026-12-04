@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy Policy — MixTrove</title>
-  <meta name="description" content="How the MixTrove Chrome extension handles settings, your YouTube session, account email and payments.">
+  <meta name="description" content="How the MixTrove Chrome extension handles settings, your YouTube session, public Spotify playlists, account email and payments.">
   <meta name="theme-color" content="#0a0b0f">
   <link rel="icon" href="assets/icon-128.png">
   <link rel="stylesheet" href="assets/site.css">
@@ -27,11 +27,12 @@
   <main class="wrap">
     <p class="eyebrow">Privacy</p>
     <h1>Privacy Policy</h1>
-    <p class="meta">Last updated: November 24, 2026. Applies to MixTrove 0.3.0 and later for Chrome (extension ID <code>amgdkimmkgfmkdnclchmcbdaafkgflih</code>).</p>
+    <p class="meta">Last updated: December 4, 2026. Applies to MixTrove 0.4.0 and later for Chrome (extension ID <code>amgdkimmkgfmkdnclchmcbdaafkgflih</code>).</p>
 
     <div class="summary">
       <p><strong>Short version:</strong> MixTrove runs in your browser. It has no developer-run servers, and the extension contains no analytics, advertising or tracking. It does not sell or share personal data.</p>
       <p>The only account information is the email address you use with ExtensionPay, our payment and account provider. It is stored by Chrome and used locally to apply the Free-plan limit and recognise your Pro purchase. ExtensionPay keeps the account record needed for sign-in and payments.</p>
+      <p>Spotify import is read-only: when you paste a public playlist link, MixTrove opens that public page in a temporary background tab, reads its rendered track list (including playlists longer than 100 tracks), closes the tab, and searches YouTube for the tracks. No Spotify login is required.</p>
     </div>
 
     <section id="who-we-are">
@@ -46,6 +47,10 @@
         <div class="data-row">
           <dt>Current Mix queue</dt>
           <dd>Track IDs, titles and durations are read from the YouTube Mix page you have open. Selected tracks are added to a playlist on your own YouTube account through your existing YouTube session. This data is not sent to us.</dd>
+        </div>
+        <div class="data-row">
+          <dt>Spotify playlist (import)</dt>
+          <dd>When you paste a public Spotify playlist link, the extension opens that public page in a temporary background tab, reads the rendered track list (titles, artists, durations and track IDs), and closes the tab. It uses these values to search YouTube and match tracks. MixTrove does not access your Spotify account, login cookies or audio, and this data is not sent to us.</dd>
         </div>
         <div class="data-row">
           <dt>Settings and counters</dt>
@@ -74,6 +79,7 @@
         <li><strong>tabs</strong> — checks whether the active tab is a YouTube Mix so the popup can show the right status.</li>
         <li><strong>alarms</strong> — keeps the one-time login check running while the background service worker is idle.</li>
         <li><strong>Access to youtube.com</strong> — shows the MixTrove panel on Mix pages and adds tracks to your playlist through YouTube&rsquo;s own page API.</li>
+        <li><strong>Access to open.spotify.com</strong> — opens the public playlist page you paste in a temporary background tab and reads its rendered track list for titles, artists and durations. The tab is closed afterwards; no Spotify account is accessed.</li>
         <li><strong>Access to extensionpay.com</strong> — opens the sign-in and checkout pages and verifies your Pro status.</li>
       </ul>
       <p>No optional permissions are requested, and MixTrove does not ask for access to all websites.</p>
@@ -84,6 +90,7 @@
       <p>The extension communicates only with:</p>
       <ul>
         <li><strong>youtube.com</strong> — to read the Mix you opened and to add tracks to the playlist you selected.</li>
+        <li><strong>open.spotify.com</strong> — only when you paste a public playlist link, to open it briefly in a background tab and read its track list for matching.</li>
         <li><strong>extensionpay.com</strong> — for account sign-in, checkout and Pro-status checks. Payment processing is provided by Stripe through ExtensionPay; see the <a href="https://extensionpay.com/">ExtensionPay website</a> for its privacy information.</li>
       </ul>
       <p>There are no developer-operated APIs, no analytics endpoints, no advertising networks and no remote code loading.</p>
@@ -118,7 +125,7 @@
 
     <section id="limited-use">
       <h2>9. Chrome Web Store Limited Use</h2>
-      <p>MixTrove&rsquo;s use of information received from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. Data is used only to provide the extension&rsquo;s single purpose: archiving tracks from YouTube Mixes into a playlist chosen by the user.</p>
+      <p>MixTrove&rsquo;s use of information received from Chrome APIs adheres to the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome Web Store User Data Policy</a>, including the Limited Use requirements. Data is used only to provide the extension&rsquo;s single purpose: archiving tracks from YouTube Mixes, and tracks from a public Spotify playlist the user pastes, into a playlist chosen by the user.</p>
     </section>
 
     <section id="changes">
@@ -141,7 +148,7 @@
         <a href="https://chromewebstore.google.com/detail/amgdkimmkgfmkdnclchmcbdaafkgflih">Chrome Web Store</a>
       </div>
       <p>MixTrove is an independent project, not affiliated with YouTube or Google. YouTube is a trademark of Google LLC.</p>
-      <p>Last updated: November 24, 2026.</p>
+      <p>Last updated: December 4, 2026.</p>
     </div>
   </footer>
 </body>
