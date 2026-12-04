@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Polityka prywatności — MixTrove</title>
-  <meta name="description" content="Jak rozszerzenie MixTrove dla Chrome obchodzi się z ustawieniami, sesją YouTube, adresem e-mail konta i płatnościami.">
+  <meta name="description" content="Jak rozszerzenie MixTrove dla Chrome obchodzi się z ustawieniami, sesją YouTube, publicznymi playlistami Spotify, adresem e-mail konta i płatnościami.">
   <meta name="theme-color" content="#0a0b0f">
   <link rel="icon" href="assets/icon-128.png">
   <link rel="stylesheet" href="assets/site.css">
@@ -27,11 +27,12 @@
   <main class="wrap">
     <p class="eyebrow">Prywatność</p>
     <h1>Polityka prywatności</h1>
-    <p class="meta">Ostatnia aktualizacja: 24 listopada 2026. Dotyczy MixTrove 0.3.0 i nowszych dla Chrome (identyfikator rozszerzenia <code>amgdkimmkgfmkdnclchmcbdaafkgflih</code>).</p>
+    <p class="meta">Ostatnia aktualizacja: 4 grudnia 2026. Dotyczy MixTrove 0.4.0 i nowszych dla Chrome (identyfikator rozszerzenia <code>amgdkimmkgfmkdnclchmcbdaafkgflih</code>).</p>
 
     <div class="summary">
       <p><strong>W skrócie:</strong> MixTrove działa w Twojej przeglądarce. Nie ma serwerów prowadzonych przez dewelopera, a samo rozszerzenie nie zawiera analityki, reklam ani narzędzi śledzących. Nie sprzedajemy ani nie udostępniamy danych osobowych.</p>
       <p>Jedyną informacją o koncie jest adres e-mail używany w ExtensionPay — naszym dostawcy kont i płatności. Jest przechowywany przez Chrome i lokalnie służy do naliczania limitu wersji Free oraz rozpoznawania zakupu Pro. ExtensionPay prowadzi rekord konta potrzebny do logowania i płatności.</p>
+      <p>Import ze Spotify jest tylko do odczytu: po wklejeniu linku do publicznej playlisty MixTrove otwiera tę publiczną stronę w tymczasowej karcie w tle, odczytuje wyświetlaną listę utworów (także playlisty dłuższe niż 100 utworów), zamyka kartę i wyszukuje utwory w YouTube. Logowanie do Spotify nie jest potrzebne.</p>
     </div>
 
     <section id="who-we-are">
@@ -46,6 +47,10 @@
         <div class="data-row">
           <dt>Bieżąca kolejka miksu</dt>
           <dd>Identyfikatory, tytuły i długości utworów są odczytywane z otwartej strony miksu YouTube. Wybrane utwory trafiają do playlisty na Twoim koncie YouTube przez Twoją istniejącą sesję YouTube. Te dane nie są wysyłane do nas.</dd>
+        </div>
+        <div class="data-row">
+          <dt>Playlista Spotify (import)</dt>
+          <dd>Po wklejeniu linku do publicznej playlisty Spotify rozszerzenie otwiera tę publiczną stronę w tymczasowej karcie w tle, odczytuje wyświetlaną listę utworów (tytuły, wykonawców, długości i identyfikatory), a następnie zamyka kartę. Na tej podstawie wyszukuje utwory w YouTube i dopasowuje je. MixTrove nie korzysta z Twojego konta Spotify, ciasteczek logowania ani dźwięku, a te dane nie są wysyłane do nas.</dd>
         </div>
         <div class="data-row">
           <dt>Ustawienia i liczniki</dt>
@@ -74,6 +79,7 @@
         <li><strong>tabs</strong> — sprawdza, czy aktywna karta to miks YouTube, aby popup pokazywał właściwy status.</li>
         <li><strong>alarms</strong> — utrzymuje jednorazowe sprawdzanie logowania, gdy usługa w tle jest uśpiona.</li>
         <li><strong>Dostęp do youtube.com</strong> — wyświetla panel MixTrove na stronach miksów i dodaje utwory do playlisty przez API strony YouTube.</li>
+        <li><strong>Dostęp do open.spotify.com</strong> — otwiera wklejoną publiczną stronę playlisty w tymczasowej karcie w tle i odczytuje wyświetlaną listę utworów, aby pobrać tytuły, wykonawców i długości. Karta jest następnie zamykana; konto Spotify nie jest używane.</li>
         <li><strong>Dostęp do extensionpay.com</strong> — otwiera strony logowania i płatności oraz weryfikuje status Pro.</li>
       </ul>
       <p>Rozszerzenie nie prosi o uprawnienia opcjonalne ani o dostęp do wszystkich stron.</p>
@@ -84,6 +90,7 @@
       <p>Rozszerzenie komunikuje się wyłącznie z:</p>
       <ul>
         <li><strong>youtube.com</strong> — aby odczytać otwarty miks i dodać utwory do wybranej playlisty.</li>
+        <li><strong>open.spotify.com</strong> — tylko po wklejeniu linku do publicznej playlisty, aby otworzyć ją na chwilę w karcie w tle i odczytać listę utworów do dopasowania.</li>
         <li><strong>extensionpay.com</strong> — na potrzeby logowania, płatności i sprawdzania statusu Pro. Płatności obsługuje Stripe za pośrednictwem ExtensionPay; informacje o prywatności znajdziesz na <a href="https://extensionpay.com/">stronie ExtensionPay</a>.</li>
       </ul>
       <p>Nie ma API prowadzonych przez dewelopera, punktów końcowych analityki, sieci reklamowych ani ładowania kodu ze zdalnych serwerów.</p>
@@ -118,7 +125,7 @@
 
     <section id="limited-use">
       <h2>9. Zasada ograniczonego użycia Chrome Web Store</h2>
-      <p>Wykorzystanie informacji otrzymanych przez interfejsy Chrome jest zgodne z <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">polityką danych użytkownika Chrome Web Store</a>, w tym z zasadą ograniczonego użycia (Limited Use). Dane służą wyłącznie do realizacji jedynego celu rozszerzenia: archiwizowania utworów z miksów YouTube na playliście wybranej przez użytkownika.</p>
+      <p>Wykorzystanie informacji otrzymanych przez interfejsy Chrome jest zgodne z <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">polityką danych użytkownika Chrome Web Store</a>, w tym z zasadą ograniczonego użycia (Limited Use). Dane służą wyłącznie do realizacji jedynego celu rozszerzenia: archiwizowania utworów z miksów YouTube oraz z publicznej playlisty Spotify wklejonej przez użytkownika na playliście przez niego wybranej.</p>
     </section>
 
     <section id="changes">
@@ -141,7 +148,7 @@
         <a href="https://chromewebstore.google.com/detail/amgdkimmkgfmkdnclchmcbdaafkgflih">Chrome Web Store</a>
       </div>
       <p>MixTrove to niezależny projekt, niepowiązany z YouTube ani Google. YouTube jest znakiem towarowym Google LLC.</p>
-      <p>Ostatnia aktualizacja: 24 listopada 2026.</p>
+      <p>Ostatnia aktualizacja: 4 grudnia 2026.</p>
     </div>
   </footer>
 </body>
